@@ -9,10 +9,12 @@ Load the extension locally in a Chromium-based browser such as Chrome or Edge.
 1. Download and extract this repository as a ZIP, or clone it with Git.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).
 3. Enable **Developer mode**.
-4. Click **Load unpacked** and select the directory containing `manifest.json`.
+4. Click **Load unpacked** and select the `src` directory (it contains `manifest.json`).
 5. Pin the extension to the toolbar and refresh any open planner tabs.
 
 After updating the files, reload the extension on the extensions page and refresh the planner.
+
+Extension sources live in `src/`. To build a Chrome Web Store package, run `scripts/prepare-release.ps1` (output goes to `release/`).
 
 ## Setup
 
@@ -49,6 +51,10 @@ Files are saved locally and displayed again when you open a planner. GPX tracks 
 The language preference, selected account, and GPX files are stored in `chrome.storage.local`. The extension reads data from the tickmyride.com or zaliczgmine.pl API, depending on the selected language. Requests include the search query, user ID, and map or route bounds. GPX files are processed locally and shared with the planner page for display.
 
 Permissions cover settings storage and access to supported planners, tickmyride.com, and zaliczgmine.pl.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## Libraries and licenses
 

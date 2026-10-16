@@ -2,7 +2,11 @@ importScripts('logger.js', 'message-protocol.js');
 
 const log = globalThis.ZaliczGmineLogger.create('background');
 
-const { MESSAGE } = globalThis.ZaliczGmineMessageProtocol;
+const {
+  MESSAGE,
+  isAllowedFetchUrl,
+  isAllowedFetchResponseType
+} = globalThis.ZaliczGmineMessageProtocol;
 
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
@@ -12,6 +16,23 @@ chrome.runtime.onInstalled.addListener((details) => {
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type !== MESSAGE.FETCH) return false;
+
+  // Only accept fetch requests from this extension (content script or popup).
+  if (sender.id !== chrome.runtime.id) {
+    sendResponse({ success: false, error: 'Unauthorized sender' });
+    return false;
+  }
+
+  if (!isAllowedFetchUrl(request.url)) {
+    log.warn('Blocked fetch URL', { url: request.url });
+    sendResponse({ success: false, error: 'URL not allowed' });
+    return false;
+  }
+
+  if (!isAllowedFetchResponseType(request.responseType)) {
+    sendResponse({ success: false, error: 'Invalid response type' });
+    return false;
+  }
 
   const startedAt = Date.now();
   log.debug('Starting fetch', { responseType: request.responseType });

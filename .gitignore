@@ -1,3 +1,5 @@
+.cursor/
 sandbox/
-docs/api-usersearch-usercommunes.md
-docs/route-communes.md
+docs/
+release/
+*.zip

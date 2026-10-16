@@ -4,7 +4,13 @@
   const { t } = globalThis.ZaliczGmineI18n;
   const log = globalThis.ZaliczGmineLogger.create('content-script');
 
-  const { MESSAGE } = globalThis.ZaliczGmineMessageProtocol;
+  const {
+    MESSAGE,
+    isAllowedFetchUrl,
+    isAllowedFetchResponseType,
+    filterStorageReadKeys,
+    filterStorageWriteData
+  } = globalThis.ZaliczGmineMessageProtocol;
   const pageScripts = [
     'i18n.js',
     'logger.js',
@@ -48,9 +54,21 @@
   // get communes & visited communes using background.js as a bridge, because blockade cross-origin requests
   window.addEventListener('message', (event) => {
     if (event.source !== window || event.origin !== window.location.origin) return;
+    if (!event.data || typeof event.data !== 'object') return;
 
     if (event.data.type === MESSAGE.FETCH_REQUEST) {
       const { requestId, url, responseType } = event.data;
+
+      if (!isAllowedFetchUrl(url) || !isAllowedFetchResponseType(responseType)) {
+        log.warn('Blocked page fetch request', { url, responseType });
+        window.postMessage({
+          type: MESSAGE.FETCH_RESPONSE,
+          requestId,
+          response: { success: false, error: 'URL not allowed' }
+        }, window.location.origin);
+        return;
+      }
+
       chrome.runtime.sendMessage({
         type: MESSAGE.FETCH,
         url,
@@ -66,9 +84,10 @@
       return;
     }
 
-    // storage
+    // storage — page context may only touch an allowlisted subset of keys
     if (event.data.type === MESSAGE.STORAGE_GET) {
-      chrome.storage.local.get(event.data.keys || null, (result) => {
+      const keys = filterStorageReadKeys(event.data.keys);
+      chrome.storage.local.get(keys, (result) => {
         window.postMessage({
           type: MESSAGE.STORAGE_RESPONSE,
           requestId: event.data.requestId,
@@ -79,7 +98,12 @@
     }
 
     if (event.data.type === MESSAGE.STORAGE_SET) {
-      chrome.storage.local.set(event.data.data);
+      const data = filterStorageWriteData(event.data.data);
+      if (!data) {
+        log.warn('Blocked page storage write');
+        return;
+      }
+      chrome.storage.local.set(data);
     }
   });
 
