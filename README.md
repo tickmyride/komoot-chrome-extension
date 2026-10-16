@@ -52,6 +52,13 @@ The language preference, selected account, and GPX files are stored in `chrome.s
 
 Permissions cover settings storage and access to supported planners, tickmyride.com, and zaliczgmine.pl.
 
+## Author
+
+Created and developed by Paweł Szczeszek as a community contribution to the TickMyRide ecosystem.
+
+- Original project: https://github.com/skiq1/komoot-communes-overlay
+- Current repository: https://github.com/tickmyride/komoot-chrome-extension
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
