@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelector('.header-title').textContent = i18n.brand();
   const logo = document.querySelector('.logo');
   logo.alt = i18n.brand();
-  logo.src = i18n.language === 'pl' ? '../assets/zaliczgmine-badge.png' : '../assets/icons/icon16.svg';
+  logo.src = i18n.language === 'pl' ? '../assets/zaliczgmine-badge.png' : '../assets/icons/icon128.png';
   document.getElementById('veloPlannerLink').href = `https://veloplanner.com/${i18n.language}/plan`;
   const nextSteps = document.getElementById('nextSteps');
   nextSteps.hidden = !settings.zaliczGmineUserId;

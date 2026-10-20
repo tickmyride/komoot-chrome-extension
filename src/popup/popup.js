@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     document.querySelector('.header-title').textContent = i18n.brand();
     document.querySelector('.logo').alt = i18n.brand();
     document.querySelector('.logo').src = i18n.language === 'pl'
-      ? '../assets/zaliczgmine-badge.png' : '../assets/icons/icon16.svg';
+      ? '../assets/zaliczgmine-badge.png' : '../assets/icons/icon128.png';
     document.querySelector('#plannerLinks a[href*="veloplanner"]').href = `https://veloplanner.com/${i18n.language}/plan`;
   }
 
