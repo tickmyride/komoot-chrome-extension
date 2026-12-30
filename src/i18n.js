@@ -4,6 +4,10 @@
   // English is the fallback language
   const messages = {
     "en": {
+      "setup.title": "Choose your account",
+      "setup.intro": "Enter your {brand} username or user ID, then select your account from the results. No password is needed.",
+      "setup.ready": "Your account is ready",
+      "setup.next": "Open a route planner to see your communes. Refresh any planner tabs already open. You can change your account in the extension popup.",
       "app.subtitle": "Map overlay for Komoot and VeloPlanner",
       "communes.visitedLabel": "Visited communes",
       "map.checking": "Checking...",
@@ -77,6 +81,10 @@
       "language.saveError": "Could not save the language"
     },
     "pl": {
+      "setup.title": "Wybierz swoje konto",
+      "setup.intro": "Wpisz nazwę użytkownika lub ID konta {brand}, a następnie wybierz swoje konto z wyników. Nie potrzebujesz hasła.",
+      "setup.ready": "Konto jest gotowe",
+      "setup.next": "Otwórz planer tras, aby zobaczyć swoje gminy. Jeśli masz już otwartą mapę, odśwież ją. Konto możesz zmienić w panelu rozszerzenia.",
       "app.subtitle": "Nakładka mapy dla Komoot i VeloPlanner",
       "communes.visitedLabel": "Zaliczonych gmin",
       "map.checking": "Sprawdzanie...",

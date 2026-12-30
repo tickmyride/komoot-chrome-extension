@@ -11,6 +11,9 @@ const {
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     log.info('Overlay installed');
+    chrome.runtime.openOptionsPage().catch(error => {
+      log.error('Could not open account setup', error);
+    });
   }
 });
 

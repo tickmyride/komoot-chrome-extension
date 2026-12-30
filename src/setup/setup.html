@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img
+        class="logo"
+        src="../assets/icons/icon128.png"
+        alt="TickMyRide.com"
+      >
+
+      <div class="header-copy">
+        <div class="header-title">TickMyRide.com</div>
+        <div class="header-subtitle" data-i18n="app.subtitle"></div>
+      </div>
+    </header>
+
+    <div class="language-section setup-language">
+      <label for="languageSelect" data-i18n="language.title"></label>
+      <select id="languageSelect">
+        <option value="auto" data-i18n="language.automatic"></option>
+        <option value="en">English</option>
+        <option value="pl">Polski</option>
+      </select>
+    </div>
+
+    <div id="status" role="status" aria-live="polite" class="status" style="display: none;"></div>
+
+    <h1 data-i18n="setup.title"></h1>
+    <p class="intro" data-i18n="setup.intro"></p>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title" data-i18n="account.title"></div>
+      </div>
+      <div id="selectedUser" class="selected-user" aria-live="polite" data-i18n="account.noneSelected"></div>
+
+      <div class="settings-row">
+        <input
+          id="userIdInput"
+          type="text"
+          placeholder="" data-i18n-placeholder="account.searchPlaceholder"
+          aria-describedby="userSearchHint"
+          aria-label="" data-i18n-aria-label="account.searchPlaceholder"
+        >
+        <button
+          class="btn btn-primary"
+          id="saveUserIdBtn"
+         data-i18n="account.search"></button>
+      </div>
+
+      <div id="userSearchResults" class="item-list" aria-live="polite"></div>
+
+      <div class="settings-hint" id="userSearchHint" data-i18n="account.searchHint"></div>
+    </div>
+
+    <section id="nextSteps" hidden>
+      <h2 data-i18n="setup.ready"></h2>
+      <p class="settings-hint" data-i18n="setup.next"></p>
+      <nav class="planner-links" data-i18n-aria-label="map.supportedPlanners">
+        <a href="https://www.komoot.com/plan" target="_blank" rel="noopener noreferrer">Komoot</a>
+        <a id="veloPlannerLink" href="https://veloplanner.com/en/plan" target="_blank" rel="noopener noreferrer">VeloPlanner</a>
+      </nav>
+    </section>
+  </main>
+  <script src="../i18n.js"></script>
+  <script src="../logger.js"></script>
+  <script src="../message-protocol.js"></script>
+  <script src="../modules/zaliczgmine-api.js"></script>
+  <script src="../modules/account-picker.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>
